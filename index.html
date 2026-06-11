@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>键阵守卫</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="hud" aria-label="游戏状态">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>键阵守卫</h1>
+            <p>TYPE DEFENSE</p>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span>分数</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat">
+            <span>连击</span>
+            <strong id="combo">0</strong>
+          </div>
+          <div class="stat">
+            <span>速度</span>
+            <strong id="wpm">0</strong>
+          </div>
+          <div class="stat">
+            <span>命中</span>
+            <strong id="accuracy">100%</strong>
+          </div>
+          <div class="stat">
+            <span>核心</span>
+            <strong id="lives">12</strong>
+          </div>
+        </div>
+
+        <div class="charge">
+          <div class="charge-label">
+            <span>能量</span>
+            <strong id="chargeText">0%</strong>
+          </div>
+          <div class="charge-track">
+            <span id="chargeBar"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="arena-wrap" aria-label="游戏区域">
+        <canvas id="fxCanvas"></canvas>
+        <div id="arena" class="arena">
+          <div class="lane-glow lane-a"></div>
+          <div class="lane-glow lane-b"></div>
+          <div class="lane-glow lane-c"></div>
+          <div class="core" id="core">
+            <span class="core-ring"></span>
+            <span class="core-dot"></span>
+          </div>
+          <div class="typed-panel">
+            <span id="typedGhost"></span>
+            <strong id="typedText"></strong>
+          </div>
+          <div class="toast" id="toast">准备</div>
+          <div class="boss-hud" id="bossHud" hidden>
+            <div class="boss-title">
+              <span>警报</span>
+              <strong id="bossName">入侵核心</strong>
+            </div>
+            <div class="boss-track"><span id="bossBar"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="side-panel" aria-label="控制面板">
+        <div class="control-row">
+          <button id="startBtn" class="primary-btn" type="button">开始</button>
+          <button id="pauseBtn" class="icon-btn" type="button" aria-label="暂停" title="暂停">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <div class="difficulty" aria-label="难度选择">
+          <div class="difficulty-head">
+            <span>难度</span>
+            <output id="difficultyValue" for="difficultyRange">菜鸡专属</output>
+          </div>
+          <input
+            id="difficultyRange"
+            class="difficulty-range"
+            type="range"
+            min="0"
+            max="4"
+            step="1"
+            value="0"
+            aria-label="游戏难度"
+          />
+          <div class="difficulty-labels" aria-hidden="true">
+            <span>菜鸡</span>
+            <span>简单</span>
+            <span>一般</span>
+            <span>困难</span>
+            <span>超难</span>
+          </div>
+        </div>
+
+        <div class="language-toggle" role="group" aria-label="语言">
+          <button class="lang-btn is-active" type="button" data-lang="zh">中文</button>
+          <button class="lang-btn" type="button" data-lang="en">English</button>
+        </div>
+
+        <div class="zh-style" id="zhStyle" role="group" aria-label="中文玩法">
+          <button class="zh-style-btn is-active" type="button" data-zh-style="hint">拼音提示</button>
+          <button class="zh-style-btn" type="button" data-zh-style="challenge">默写挑战</button>
+        </div>
+
+        <div class="mission">
+          <span>本局目标</span>
+          <strong id="missionText">连击 12 次</strong>
+          <div class="mission-track"><span id="missionBar"></span></div>
+        </div>
+
+        <div class="feed" id="feed" aria-live="polite">
+          <p>按下开始，手指上场。</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="result" id="result" hidden>
+      <div class="result-card">
+        <h2>防线结算</h2>
+        <div class="result-grid">
+          <div><span>分数</span><strong id="finalScore">0</strong></div>
+          <div><span>最高连击</span><strong id="bestCombo">0</strong></div>
+          <div><span>平均速度</span><strong id="finalWpm">0</strong></div>
+          <div><span>命中率</span><strong id="finalAccuracy">0%</strong></div>
+        </div>
+        <button id="restartBtn" class="primary-btn" type="button">再来一局</button>
+      </div>
+    </div>
+
+    <div class="upgrade" id="upgrade" hidden>
+      <div class="upgrade-panel">
+        <span class="upgrade-kicker">系统升级</span>
+        <h2>选择一项强化</h2>
+        <div class="upgrade-options" id="upgradeOptions"></div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
