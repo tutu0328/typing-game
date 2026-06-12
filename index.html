@@ -65,14 +65,54 @@
             <span id="typedGhost"></span>
             <strong id="typedText"></strong>
           </div>
+          <button class="charge-ready" id="chargeReady" type="button" hidden aria-live="assertive">
+            <span class="charge-ready-icon" aria-hidden="true">⚡</span>
+            <span class="charge-ready-copy">
+              <strong>能量已满</strong>
+              <small id="chargeReadyHint">按空格释放清屏</small>
+            </span>
+          </button>
           <div class="toast" id="toast">准备</div>
+          <div class="event-hud" id="eventHud" hidden>
+            <span>紧急事件</span>
+            <strong id="eventName">时间裂缝</strong>
+            <small id="eventTimer">8.0s</small>
+          </div>
+          <div class="frenzy-hud" id="frenzyHud" hidden>
+            <span>狂热模式</span>
+            <strong id="frenzyTimer">8.0s</strong>
+          </div>
           <div class="boss-hud" id="bossHud" hidden>
             <div class="boss-title">
               <span>警报</span>
               <strong id="bossName">入侵核心</strong>
             </div>
+            <small class="boss-mechanic" id="bossMechanic"></small>
             <div class="boss-track"><span id="bossBar"></span></div>
           </div>
+          <div class="pinyin-keyboard" id="pinyinKeyboard" aria-label="屏幕键盘">
+            <div class="key-row">
+              <button type="button" data-key="q">Q</button><button type="button" data-key="w">W</button><button type="button" data-key="e">E</button><button type="button" data-key="r">R</button><button type="button" data-key="t">T</button><button type="button" data-key="y">Y</button><button type="button" data-key="u">U</button><button type="button" data-key="i">I</button><button type="button" data-key="o">O</button><button type="button" data-key="p">P</button>
+            </div>
+            <div class="key-row key-row-middle">
+              <button type="button" data-key="a">A</button><button type="button" data-key="s">S</button><button type="button" data-key="d">D</button><button type="button" data-key="f">F</button><button type="button" data-key="g">G</button><button type="button" data-key="h">H</button><button type="button" data-key="j">J</button><button type="button" data-key="k">K</button><button type="button" data-key="l">L</button>
+            </div>
+            <div class="key-row key-row-bottom">
+              <button type="button" class="key-action" data-key="Backspace" aria-label="退格">⌫</button><button type="button" data-key="z">Z</button><button type="button" data-key="x">X</button><button type="button" data-key="c">C</button><button type="button" data-key="v">V</button><button type="button" data-key="b">B</button><button type="button" data-key="n">N</button><button type="button" data-key="m">M</button><button type="button" class="key-action key-pulse" data-key=" " aria-label="释放能量">⚡</button>
+            </div>
+          </div>
+          <input
+            id="mobileInput"
+            class="mobile-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-label="系统键盘输入"
+            placeholder="点击调出系统键盘"
+            hidden
+          />
         </div>
       </section>
 
@@ -114,14 +154,33 @@
           <button class="lang-btn" type="button" data-lang="en">English</button>
         </div>
 
+        <div class="input-toggle" role="group" aria-label="输入方式">
+          <button class="input-btn is-active" type="button" data-input-method="physical">实体键盘</button>
+          <button class="input-btn" type="button" data-input-method="screen">屏幕键盘</button>
+        </div>
+
         <div class="zh-style" id="zhStyle" role="group" aria-label="中文玩法">
           <button class="zh-style-btn is-active" type="button" data-zh-style="hint">拼音提示</button>
           <button class="zh-style-btn" type="button" data-zh-style="challenge">默写挑战</button>
         </div>
 
+        <div class="chapter-map" aria-label="章节地图">
+          <div class="chapter-head">
+            <span>章节路线</span>
+            <strong id="chapterName">自然之境</strong>
+          </div>
+          <div class="chapter-route" role="group" aria-label="选择章节">
+            <button class="chapter-node is-active" type="button" data-chapter="nature"><b>1</b><span>自然</span></button>
+            <button class="chapter-node" type="button" data-chapter="city"><b>2</b><span>城市</span></button>
+            <button class="chapter-node" type="button" data-chapter="food"><b>3</b><span>美食</span></button>
+            <button class="chapter-node" type="button" data-chapter="idiom"><b>4</b><span>成语</span></button>
+            <button class="chapter-node" type="button" data-chapter="cosmic"><b>5</b><span>星际</span></button>
+          </div>
+        </div>
+
         <div class="mission">
-          <span>本局目标</span>
-          <strong id="missionText">连击 12 次</strong>
+          <span>下一目标</span>
+          <strong id="missionText">再消灭 5 个，获得补给</strong>
           <div class="mission-track"><span id="missionBar"></span></div>
         </div>
 
@@ -130,6 +189,24 @@
         </div>
       </section>
     </main>
+
+    <div class="language-gate" id="languageGate">
+      <div class="language-gate-panel">
+        <span class="gate-mark" aria-hidden="true"></span>
+        <h2>选择语言和输入方式</h2>
+        <p class="gate-label">游戏语言</p>
+        <div class="gate-options">
+          <button class="is-active" type="button" data-entry-lang="zh"><strong>中文</strong><span>输入拼音</span></button>
+          <button type="button" data-entry-lang="en"><strong>English</strong><span>Type English</span></button>
+        </div>
+        <p class="gate-label">输入方式</p>
+        <div class="gate-input-options" role="group" aria-label="开局输入方式">
+          <button class="is-active" type="button" data-entry-input="physical"><strong>实体键盘</strong><span>电脑键盘或手机系统键盘</span></button>
+          <button type="button" data-entry-input="screen"><strong>屏幕键盘</strong><span>点击游戏内字母按键</span></button>
+        </div>
+        <button class="gate-confirm primary-btn" id="gateConfirm" type="button">进入游戏</button>
+      </div>
+    </div>
 
     <div class="result" id="result" hidden>
       <div class="result-card">
